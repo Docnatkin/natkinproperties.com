@@ -62,7 +62,18 @@ li b{color:#fff;font-weight:600}
 .book p{max-width:600px;margin:24px auto 34px}
 .book .btns{justify-content:center}
 .book .btn{min-width:230px}
-footer{padding:44px 0;background:var(--gray);text-align:center;font-size:14px;color:#a8a8a8}
+#reviews{text-align:center}
+#reviews h2::after{margin-left:auto;margin-right:auto}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:860px;margin:44px auto 0}
+.card{padding:36px 28px;background:#000;border:1px solid #363636;border-radius:8px}
+.card h3{margin:0;color:#fff;font-size:18px;font-weight:600}
+.card .score{margin:10px 0 0;color:#fff;font-size:46px;font-weight:700;line-height:1.1}
+.card .score small{font-size:20px;font-weight:600;color:var(--text)}
+.card .stars{color:var(--gold);font-size:22px;letter-spacing:4px}
+.card p{margin:8px 0 24px}
+.praise{max-width:760px;margin:36px auto 0}
+.asof{margin:10px 0 0;font-size:14px;color:#a8a8a8}
+footer{padding:44px 0;background:var(--black);text-align:center;font-size:14px;color:#a8a8a8}
 footer img{width:190px;margin:0 auto 18px}
 @media(max-width:820px){
   nav a:not(.btn){display:none}
@@ -70,7 +81,7 @@ footer img{width:190px;margin:0 auto 18px}
   header .wrap{height:72px}
   header img{height:50px}
   section.band{padding:64px 0}
-  .two,.places{grid-template-columns:1fr}
+  .two,.places,.cards{grid-template-columns:1fr}
   .two{gap:36px}
   .places ul+ul{margin-top:0}
   .photos{grid-template-columns:1fr 1fr;gap:12px}
@@ -83,7 +94,7 @@ footer img{width:190px;margin:0 auto 18px}
 <body>
 <header><div class="wrap">
   <a href="#top"><img src="images/logo.png" alt="Natkin Properties" width="900" height="382"></a>
-  <nav><a href="#property">The Condo</a><a href="#photos">Photos</a><a href="#location">Location</a><a class="btn" href="#book">Book</a></nav>
+  <nav><a href="#property">The Condo</a><a href="#photos">Photos</a><a href="#location">Location</a><a href="#reviews">Reviews</a><a class="btn" href="#book">Book</a></nav>
 </div></header>
 
 <main id="top">
@@ -149,6 +160,28 @@ footer img{width:190px;margin:0 auto 18px}
     <a class="btn solid" href="https://www.airbnb.com/rooms/1488526596901652385?adults=1&amp;s=67&amp;unique_share_id=79ccda37-351c-4bbb-879b-f2f0c9ce7ef6" target="_blank" rel="noopener">Airbnb</a>
     <a class="btn solid" href="https://vrbo.onelink.me/ItNz/gwi7jlxc" target="_blank" rel="noopener">Vrbo</a>
   </div>
+</div></section>
+
+<section class="band gray" id="reviews"><div class="wrap">
+  <h2>Guest reviews</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Airbnb</h3>
+      <div class="score">5.0 <small>out of 5</small></div>
+      <div class="stars" aria-hidden="true">★★★★★</div>
+      <p>9 reviews · Guest Favorite · Superhost</p>
+      <a class="btn" href="https://www.airbnb.com/rooms/1488526596901652385/reviews" target="_blank" rel="noopener">Read Airbnb reviews</a>
+    </div>
+    <div class="card">
+      <h3>Vrbo</h3>
+      <div class="score">10 <small>out of 10</small></div>
+      <div class="stars" aria-hidden="true">★★★★★</div>
+      <p>14 verified reviews · Premier Host</p>
+      <a class="btn" href="https://vrbo.onelink.me/ItNz/gwi7jlxc" target="_blank" rel="noopener">Read Vrbo reviews</a>
+    </div>
+  </div>
+  <p class="praise">Guests most often mention the ocean view, the friendly and responsive hosts, the spotless condo and how close it is to the beach.</p>
+  <p class="asof">Ratings as of December 2026</p>
 </div></section>
 </main>
 
