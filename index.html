@@ -71,15 +71,24 @@ li b{color:#fff;font-weight:600}
 .card .score small{font-size:20px;font-weight:600;color:var(--text)}
 .card .stars{color:var(--gold);font-size:22px;letter-spacing:4px}
 .card p{margin:8px 0 24px}
-.reviews{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin-top:24px;align-items:flex-start}
-.review{width:calc((100% - 48px)/3);padding:28px;background:#000;border:1px solid #363636;border-radius:8px;text-align:left;font-size:15px}
+.slider{position:relative;margin-top:24px}
+.reviews{display:flex;gap:24px;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.reviews::-webkit-scrollbar{display:none}
+.arrow{position:absolute;z-index:2;top:150px;width:52px;height:52px;padding:0;border:1px solid var(--gold);border-radius:50%;background:#000;color:var(--gold);cursor:pointer;transition:background .2s,color .2s}
+.arrow:hover{background:var(--gold);color:#000}
+.arrow:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.arrow svg{display:block;margin:auto}
+.arrow[disabled]{opacity:0;pointer-events:none}
+.arrow.prev{left:-22px}.arrow.next{right:-22px}
+.review{flex:0 0 calc((100% - 48px)/3);display:flex;flex-direction:column;align-items:flex-start;scroll-snap-align:start;padding:28px;background:#000;border:1px solid #363636;border-radius:8px;text-align:left;font-size:15px}
 .review .stars{color:var(--gold);letter-spacing:3px}
 .review h3{margin:8px 0 0;color:#fff;font-size:16px;font-weight:600;line-height:1.4}
-.review .text{margin:10px 0 0}
+.review .text{margin:10px 0 14px}
+.review .text.cut{margin-bottom:0}
 .review .text.cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden}
-.review .more{margin:8px 0 0;padding:4px 0;background:none;border:0;color:var(--gold);font:600 15px Montserrat,Arial,sans-serif;cursor:pointer}
+.review .more{margin:8px 0 14px;padding:4px 0;background:none;border:0;color:var(--gold);font:600 15px Montserrat,Arial,sans-serif;cursor:pointer}
 .review .more:hover{text-decoration:underline}
-.review .who{margin:14px 0 0;padding-top:12px;border-top:1px solid #363636;font-size:14px}
+.review .who{width:100%;margin:auto 0 0;padding-top:12px;border-top:1px solid #363636;font-size:14px}
 .review .who b{color:#fff}
 .asof{margin:28px 0 0;font-size:14px;color:#a8a8a8}
 footer{padding:44px 0;background:var(--black);text-align:center;font-size:14px;color:#a8a8a8}
@@ -92,14 +101,14 @@ footer img{width:190px;margin:0 auto 18px}
   section.band{padding:64px 0}
   .two,.places,.cards{grid-template-columns:1fr}
   .two{gap:36px}
-  .review{width:calc((100% - 24px)/2)}
+  .review{flex-basis:calc((100% - 24px)/2)}
   .places ul+ul{margin-top:0}
   .photos{grid-template-columns:1fr 1fr;gap:12px}
   .hero{min-height:600px}
 }
-@media(max-width:620px){.review{width:100%}}
+@media(max-width:620px){.review{flex-basis:100%;padding:28px 34px}.arrow{width:44px;height:44px}.arrow.prev{left:-20px}.arrow.next{right:-20px}}
 @media(max-width:520px){.photos{grid-template-columns:1fr}.btns .btn{width:100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html,.reviews{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -191,7 +200,9 @@ footer img{width:190px;margin:0 auto 18px}
       <a class="btn" href="https://vrbo.onelink.me/ItNz/gwi7jlxc" target="_blank" rel="noopener">Read Vrbo reviews</a>
     </div>
   </div>
-  <div class="reviews">
+  <div class="slider">
+  <button type="button" class="arrow prev" aria-label="Previous reviews" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="reviews" tabindex="0" aria-label="Guest reviews">
     <article class="review">
       <div class="stars" aria-label="Rated 10 out of 10">★★★★★</div>
       <p class="text">As travelers who often use VRBO, Shore 17 was by far the best we have ever stayed! The apartment was spacious, comfortable and beautifully decorated. The furniture and the bedding was very comfortable. The kitchen was well equipped and it was great to have a washer/dryer. One of our favorite parts of the unit was the porch. There are comfortable couches and a large table for dining. But the best part was the view!! Overlooking the infinity pool, gardens and the beach beyond was breathtaking everyday! We enjoyed the beach a lot and the happy hours on Friday. The communication with Erik and Erica (property manager) was quick and always helpful. We look forward to returning!</p>
@@ -309,6 +320,8 @@ footer img{width:190px;margin:0 auto 18px}
       <p class="who"><b>K.H.</b> · June 2025 · Vrbo</p>
     </article>
   </div>
+  <button type="button" class="arrow next" aria-label="More reviews"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
   <p class="asof">Ratings as of December 2026</p>
 </div></section>
 </main>
@@ -318,13 +331,35 @@ footer img{width:190px;margin:0 auto 18px}
   © 2026 Natkin Properties. All rights reserved.
 </div></footer>
 <script>
-document.querySelectorAll('.review').forEach(function(r){
-  var t=r.querySelector('.text'),b=r.querySelector('.more');
-  t.classList.add('cut');
-  if(t.scrollHeight<=t.clientHeight+2){t.classList.remove('cut');return}
-  b.hidden=false;b.setAttribute('aria-expanded','false');
-  b.onclick=function(){var c=t.classList.toggle('cut');b.textContent=c?'Read more':'Read less';b.setAttribute('aria-expanded',String(!c))};
-});
+(function(){
+  var row=document.querySelector('.reviews'),cards=[].slice.call(row.children),
+      prev=document.querySelector('.arrow.prev'),next=document.querySelector('.arrow.next');
+  function fit(){
+    cards.forEach(function(r){
+      var t=r.querySelector('.text'),b=r.querySelector('.more');
+      r.style.minHeight='';t.classList.add('cut');b.textContent='Read more';b.setAttribute('aria-expanded','false');
+      b.hidden=t.scrollHeight<=t.clientHeight+2;
+      if(b.hidden)t.classList.remove('cut');
+    });
+    var h=Math.max.apply(null,cards.map(function(r){return r.offsetHeight}));
+    cards.forEach(function(r){r.style.minHeight=h+'px'});
+    prev.style.top=next.style.top=(h/2-next.offsetHeight/2)+'px';
+    ends();
+  }
+  function ends(){
+    prev.disabled=row.scrollLeft<5;
+    next.disabled=row.scrollLeft+row.clientWidth>row.scrollWidth-5;
+  }
+  function go(d){row.scrollBy({left:d*(row.clientWidth+24)})}
+  prev.onclick=function(){go(-1)};next.onclick=function(){go(1)};
+  row.addEventListener('scroll',ends,{passive:true});
+  cards.forEach(function(r){
+    var t=r.querySelector('.text'),b=r.querySelector('.more');
+    b.onclick=function(){var c=t.classList.toggle('cut');b.textContent=c?'Read more':'Read less';b.setAttribute('aria-expanded',String(!c))};
+  });
+  var w=innerWidth;addEventListener('resize',function(){if(innerWidth!==w){w=innerWidth;fit()}});
+  fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
 </script>
 </body>
 </html>
